@@ -1,0 +1,1407 @@
+{
+  "info": {
+    "_postman_id": "09190951-fec0-49e6-86f1-202d18ee9010",
+    "name": "SERVEREST-COLLECTION",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "49902348",
+    "_collection_link": "https://go.postman.co/collection/49902348-09190951-fec0-49e6-86f1-202d18ee9010?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "1_API Usuarios",
+      "item": [
+        {
+          "name": "Create",
+          "item": [
+            {
+              "name": "Criar Usuario",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "var jsonResponse = JSON.parse(responseBody)\r",
+                      "postman.setEnvironmentVariable(\"user_id\",jsonResponse._id)\r",
+                      "\r",
+                      "pm.test(\"Status code is 201 Created\", function () {\r",
+                      "    pm.response.to.have.status(201);\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Validação Mensagem de Sucesso\", function () {\r",
+                      "    pm.expect(jsonResponse.message).to.equal(\"Cadastro realizado com sucesso\")\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Validação id not null\", function () {\r",
+                      "    pm.expect(jsonResponse.message).to.not.equal(undefined)\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"nome\": \"Teste QA\",\r\n  \"email\": \"teste@qa.com.br\",\r\n  \"password\": \"teste\",\r\n  \"administrador\": \"true\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BaseUrl}}/usuarios",
+                  "host": [
+                    "{{BaseUrl}}"
+                  ],
+                  "path": [
+                    "usuarios"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'POST' \\\r\n  'https://serverest.dev/usuarios' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"nome\": \"Fulano da Silva\",\r\n  \"email\": \"beltrano@qa.com.br\",\r\n  \"password\": \"teste\",\r\n  \"administrador\": \"true\"\r\n}'"
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Read",
+          "item": [
+            {
+              "name": "Buscar Usuario",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "var jsonResponse = JSON.parse(responseBody);\r",
+                      "\r",
+                      "console.log(jsonResponse)\r",
+                      "\r",
+                      "pm.test(\"Status code is 200 OK\", function () {\r",
+                      "    pm.response.to.have.status(200)\r",
+                      "});\r",
+                      "\r",
+                      "\r",
+                      "pm.test(\"Nome e email validation\", function () {\r",
+                      "    pm.expect(jsonResponse.nome).to.equal(\"Teste QA\")\r",
+                      "    pm.expect(jsonResponse.email).to.equal(\"teste@qa.com.br\")\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Validação ID do usuário\", function () {\r",
+                      "    pm.expect(jsonResponse._id).to.equal(pm.environment.get(\"user_id\"))\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{BaseUrl}}/usuarios/{{user_id}}",
+                  "host": [
+                    "{{BaseUrl}}"
+                  ],
+                  "path": [
+                    "usuarios",
+                    "{{user_id}}"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'GET' \\\r\n  'https://serverest.dev/usuarios/5r6z8L4HOEvTMV9z' \\\r\n  -H 'accept: application/json'"
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Update",
+          "item": [
+            {
+              "name": "Atualizar Usuario",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "var jsonResponse = JSON.parse(responseBody);\r",
+                      "\r",
+                      "console.log(jsonResponse)\r",
+                      "\r",
+                      "pm.test(\"Status code is 200 OK\", function () {\r",
+                      "    pm.response.to.have.status(200)\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Validação de mensagem de sucesso\", function () {\r",
+                      "    pm.expect(jsonResponse.message).to.equal(\"Registro alterado com sucesso\")\r",
+                      "});\r",
+                      ""
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"nome\": \"Teste QA 2\",\r\n  \"email\": \"teste@qa.com.br\",\r\n  \"password\": \"teste\",\r\n  \"administrador\": \"true\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BaseUrl}}/usuarios/{{user_id}}",
+                  "host": [
+                    "{{BaseUrl}}"
+                  ],
+                  "path": [
+                    "usuarios",
+                    "{{user_id}}"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'PUT' \\\r\n  'https://serverest.dev/usuarios/5r6z8L4HOEvTMV9z' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"nome\": \"Teste 1 Marini\",\r\n  \"email\": \"marini@qa.com.br\",\r\n  \"password\": \"teste\",\r\n  \"administrador\": \"true\"\r\n}'"
+              },
+              "response": []
+            },
+            {
+              "name": "Checar mudança do usuário",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "var jsonResponse = JSON.parse(responseBody);\r",
+                      "\r",
+                      "console.log(jsonResponse)\r",
+                      "\r",
+                      "pm.test(\"Status code is 200 OK\", function () {\r",
+                      "    pm.response.to.have.status(200)\r",
+                      "});\r",
+                      "\r",
+                      "\r",
+                      "pm.test(\"Nome e email validation\", function () {\r",
+                      "    pm.expect(jsonResponse.nome).to.equal(\"Teste QA 2\")\r",
+                      "    pm.expect(jsonResponse.email).to.equal(\"teste@qa.com.br\")\r",
+                      "});\r",
+                      "\r",
+                      "pm.test(\"Validação ID do usuário\", function () {\r",
+                      "    pm.expect(jsonResponse._id).to.equal(pm.environment.get(\"user_id\"))\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{BaseUrl}}/usuarios/{{user_id}}",
+                  "host": [
+                    "{{BaseUrl}}"
+                  ],
+                  "path": [
+                    "usuarios",
+                    "{{user_id}}"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'GET' \\\r\n  'https://serverest.dev/usuarios/5r6z8L4HOEvTMV9z' \\\r\n  -H 'accept: application/json'"
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Delete",
+          "item": [
+            {
+              "name": "Deletar Usuario",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "var jsonResponse = JSON.parse(responseBody);\r",
+                      "\r",
+                      "console.log(jsonResponse)\r",
+                      "\r",
+                      "pm.test(\"Status code is 200 OK\", function () {\r",
+                      "    pm.response.to.have.status(200)\r",
+                      "})\r",
+                      "\r",
+                      "pm.test(\"Validação Mensagem de Sucesso\", function () {\r",
+                      "    pm.expect(jsonResponse.message).to.equal(\"Registro excluído com sucesso\")\r",
+                      "});"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{BaseUrl}}/usuarios/{{user_id}}",
+                  "host": [
+                    "{{BaseUrl}}"
+                  ],
+                  "path": [
+                    "usuarios",
+                    "{{user_id}}"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'DELETE' \\\r\n  'https://serverest.dev/usuarios/dxioy4Ts7BiNl3vu' \\\r\n  -H 'accept: application/json'"
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2_API Login",
+      "item": [
+        {
+          "name": "Criar Usuario Copy",
+          "item": [
+            {
+              "name": "Criar Usuario",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "var jsonResponse = JSON.parse(responseBody)\r",
+                      "postman.setEnvironmentVariable(\"user_id_login\",jsonResponse._id)"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"nome\": \"Marini\",\r\n  \"email\": \"{{login_teste}}\",\r\n  \"password\": \"{{senha_teste}}\",\r\n  \"administrador\": \"true\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BaseUrl}}/usuarios",
+                  "host": [
+                    "{{BaseUrl}}"
+                  ],
+                  "path": [
+                    "usuarios"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'POST' \\\r\n  'https://serverest.dev/usuarios' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"nome\": \"Fulano da Silva\",\r\n  \"email\": \"beltrano@qa.com.br\",\r\n  \"password\": \"teste\",\r\n  \"administrador\": \"true\"\r\n}'"
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Autenticação Copy",
+          "item": [
+            {
+              "name": "Realiza Login",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "var jsonResponse = JSON.parse(responseBody)\r",
+                      "postman.setEnvironmentVariable(\"auth_token\",jsonResponse.authorization)"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"email\": \"{{login_teste}}\",\r\n  \"password\": \"{{senha_teste}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://serverest.dev/login",
+                  "protocol": "https",
+                  "host": [
+                    "serverest",
+                    "dev"
+                  ],
+                  "path": [
+                    "login"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'POST' \\\r\n  'https://serverest.dev/login' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"email\": \"fulano@qa.com\",\r\n  \"password\": \"teste\"\r\n}'"
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Resetar massa de testes Copy",
+          "item": [
+            {
+              "name": "Deletar Usuario",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "https://serverest.dev/usuarios/{{user_id_login}}",
+                  "protocol": "https",
+                  "host": [
+                    "serverest",
+                    "dev"
+                  ],
+                  "path": [
+                    "usuarios",
+                    "{{user_id_login}}"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'DELETE' \\\r\n  'https://serverest.dev/usuarios/0uxuPY0cbmQhpEz1' \\\r\n  -H 'accept: application/json'"
+              },
+              "response": []
+            },
+            {
+              "name": "Realiza Login (Não Existe)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"email\": \"{{login_teste}}\",\r\n  \"password\": \"{{senha_teste}}\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://serverest.dev/login",
+                  "protocol": "https",
+                  "host": [
+                    "serverest",
+                    "dev"
+                  ],
+                  "path": [
+                    "login"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'POST' \\\r\n  'https://serverest.dev/login' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"email\": \"fulano@qa.com\",\r\n  \"password\": \"teste\"\r\n}'"
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3_API Produtos",
+      "item": [
+        {
+          "name": "1-AUTENTICAÇÃO",
+          "item": [
+            {
+              "name": "1- Criar Usuario",
+              "item": [
+                {
+                  "name": "Criar Usuario",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "exec": [
+                          "var jsonResponse = JSON.parse(responseBody)\r",
+                          "postman.setEnvironmentVariable(\"user_id_login\",jsonResponse._id)"
+                        ],
+                        "type": "text/javascript",
+                        "packages": {},
+                        "requests": {}
+                      }
+                    }
+                  ],
+                  "request": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"nome\": \"Marini teste\",\r\n  \"email\": \"{{login_teste}}\",\r\n  \"password\": \"{{senha_teste}}\",\r\n  \"administrador\": \"true\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{BaseUrl}}/usuarios",
+                      "host": [
+                        "{{BaseUrl}}"
+                      ],
+                      "path": [
+                        "usuarios"
+                      ]
+                    },
+                    "description": "Generated from cURL: curl -X 'POST' \\\r\n  'https://serverest.dev/usuarios' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"nome\": \"Fulano da Silva\",\r\n  \"email\": \"beltrano@qa.com.br\",\r\n  \"password\": \"teste\",\r\n  \"administrador\": \"true\"\r\n}'"
+                  },
+                  "response": []
+                }
+              ]
+            },
+            {
+              "name": "2- Autenticação",
+              "item": [
+                {
+                  "name": "Realiza Login",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "exec": [
+                          "var jsonResponse = JSON.parse(responseBody)\r",
+                          "postman.setEnvironmentVariable(\"auth_token\",jsonResponse.authorization)"
+                        ],
+                        "type": "text/javascript",
+                        "packages": {},
+                        "requests": {}
+                      }
+                    }
+                  ],
+                  "request": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"email\": \"{{login_teste}}\",\r\n  \"password\": \"{{senha_teste}}\"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "https://serverest.dev/login",
+                      "protocol": "https",
+                      "host": [
+                        "serverest",
+                        "dev"
+                      ],
+                      "path": [
+                        "login"
+                      ]
+                    },
+                    "description": "Generated from cURL: curl -X 'POST' \\\r\n  'https://serverest.dev/login' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"email\": \"fulano@qa.com\",\r\n  \"password\": \"teste\"\r\n}'"
+                  },
+                  "response": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "2-CRUD API Produtos",
+          "item": [
+            {
+              "name": "Criar Produtos",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "var jsonResponse = JSON.parse(responseBody)\r",
+                      "postman.setEnvironmentVariable(\"id_produto_1\",jsonResponse._id)"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth_token}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"nome\": \"Capacete.\",\r\n  \"preco\": 55,\r\n  \"descricao\": \"capacete bike\",\r\n  \"quantidade\": 3\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://serverest.dev/produtos",
+                  "protocol": "https",
+                  "host": [
+                    "serverest",
+                    "dev"
+                  ],
+                  "path": [
+                    "produtos"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'POST' \\\r\n  'https://serverest.dev/produtos' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImZ1bGFub0BxYS5jb20iLCJwYXNzd29yZCI6InRlc3RlIiwiaWF0IjoxNzc0ODc3MDc4LCJleHAiOjE3NzQ4Nzc2Nzh9.mOcaRG-4cq1cANSHYcmcV8RcbUBxfn1jnTALJ1j4D5s' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"nome\": \"Logitech MX Vertical\",\r\n  \"preco\": 470,\r\n  \"descricao\": \"Mouse\",\r\n  \"quantidade\": 381\r\n}'"
+              },
+              "response": []
+            },
+            {
+              "name": "Buscar Produtos",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "https://serverest.dev/produtos/{{id_produto_1}}",
+                  "protocol": "https",
+                  "host": [
+                    "serverest",
+                    "dev"
+                  ],
+                  "path": [
+                    "produtos",
+                    "{{id_produto_1}}"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'GET' \\\r\n  'https://serverest.dev/produtos/BeeJh5lz3k6kSIzA' \\\r\n  -H 'accept: application/json'"
+              },
+              "response": []
+            },
+            {
+              "name": "Atualizar Produtos",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth_token}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n   \"nome\": \"Capacete!\",\r\n  \"preco\": 50,\r\n  \"descricao\": \"capacete bike\",\r\n  \"quantidade\": 10\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "https://serverest.dev/produtos/{{id_produto_1}}",
+                  "protocol": "https",
+                  "host": [
+                    "serverest",
+                    "dev"
+                  ],
+                  "path": [
+                    "produtos",
+                    "{{id_produto_1}}"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'PUT' \\\r\n  'https://serverest.dev/produtos/K6leHdftCeOJj8BJ' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImZ1bGFub0BxYS5jb20iLCJwYXNzd29yZCI6InRlc3RlIiwiaWF0IjoxNzc0ODc3MDc4LCJleHAiOjE3NzQ4Nzc2Nzh9.mOcaRG-4cq1cANSHYcmcV8RcbUBxfn1jnTALJ1j4D5s' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"nome\": \"Logitech MX Vertical\",\r\n  \"preco\": 470,\r\n  \"descricao\": \"Mouse\",\r\n  \"quantidade\": 381\r\n}'"
+              },
+              "response": []
+            },
+            {
+              "name": "Deletar Produtos",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth_token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "https://serverest.dev/produtos/{{id_produto_1}}",
+                  "protocol": "https",
+                  "host": [
+                    "serverest",
+                    "dev"
+                  ],
+                  "path": [
+                    "produtos",
+                    "{{id_produto_1}}"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'DELETE' \\\r\n  'https://serverest.dev/produtos/K6leHdftCeOJj8BJ' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImZ1bGFub0BxYS5jb20iLCJwYXNzd29yZCI6InRlc3RlIiwiaWF0IjoxNzc0ODc3MDc4LCJleHAiOjE3NzQ4Nzc2Nzh9.mOcaRG-4cq1cANSHYcmcV8RcbUBxfn1jnTALJ1j4D5s'"
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "3- Resetar massa de testes",
+          "item": [
+            {
+              "name": "Deletar Usuario",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "https://serverest.dev/usuarios/{{user_id_login}}",
+                  "protocol": "https",
+                  "host": [
+                    "serverest",
+                    "dev"
+                  ],
+                  "path": [
+                    "usuarios",
+                    "{{user_id_login}}"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'DELETE' \\\r\n  'https://serverest.dev/usuarios/0uxuPY0cbmQhpEz1' \\\r\n  -H 'accept: application/json'"
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4_API Carrinhos",
+      "item": [
+        {
+          "name": "Realizar Compra",
+          "item": [
+            {
+              "name": "1-Autenticação",
+              "item": [
+                {
+                  "name": "1- Criar Usuario",
+                  "item": [
+                    {
+                      "name": "Criar Usuario",
+                      "event": [
+                        {
+                          "listen": "test",
+                          "script": {
+                            "exec": [
+                              "var jsonResponse = JSON.parse(responseBody)\r",
+                              "postman.setEnvironmentVariable(\"user_id_login\",jsonResponse._id)"
+                            ],
+                            "type": "text/javascript",
+                            "packages": {},
+                            "requests": {}
+                          }
+                        }
+                      ],
+                      "request": {
+                        "method": "POST",
+                        "header": [
+                          {
+                            "key": "accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\r\n  \"nome\": \"Marini teste\",\r\n  \"email\": \"{{login_teste}}\",\r\n  \"password\": \"{{senha_teste}}\",\r\n  \"administrador\": \"true\"\r\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{BaseUrl}}/usuarios",
+                          "host": [
+                            "{{BaseUrl}}"
+                          ],
+                          "path": [
+                            "usuarios"
+                          ]
+                        },
+                        "description": "Generated from cURL: curl -X 'POST' \\\r\n  'https://serverest.dev/usuarios' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"nome\": \"Fulano da Silva\",\r\n  \"email\": \"beltrano@qa.com.br\",\r\n  \"password\": \"teste\",\r\n  \"administrador\": \"true\"\r\n}'"
+                      },
+                      "response": []
+                    }
+                  ]
+                },
+                {
+                  "name": "2- Autenticação",
+                  "item": [
+                    {
+                      "name": "Realiza Login",
+                      "event": [
+                        {
+                          "listen": "test",
+                          "script": {
+                            "exec": [
+                              "var jsonResponse = JSON.parse(responseBody)\r",
+                              "postman.setEnvironmentVariable(\"auth_token\",jsonResponse.authorization)"
+                            ],
+                            "type": "text/javascript",
+                            "packages": {},
+                            "requests": {}
+                          }
+                        }
+                      ],
+                      "request": {
+                        "method": "POST",
+                        "header": [
+                          {
+                            "key": "accept",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\r\n  \"email\": \"{{login_teste}}\",\r\n  \"password\": \"{{senha_teste}}\"\r\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "https://serverest.dev/login",
+                          "protocol": "https",
+                          "host": [
+                            "serverest",
+                            "dev"
+                          ],
+                          "path": [
+                            "login"
+                          ]
+                        },
+                        "description": "Generated from cURL: curl -X 'POST' \\\r\n  'https://serverest.dev/login' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"email\": \"fulano@qa.com\",\r\n  \"password\": \"teste\"\r\n}'"
+                      },
+                      "response": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "2-Criação de Produto",
+              "item": [
+                {
+                  "name": "Criar Produtos",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "exec": [
+                          "var jsonResponse = JSON.parse(responseBody)\r",
+                          "postman.setEnvironmentVariable(\"id_produto_1\",jsonResponse._id)"
+                        ],
+                        "type": "text/javascript",
+                        "packages": {},
+                        "requests": {}
+                      }
+                    }
+                  ],
+                  "request": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Authorization",
+                        "value": "{{auth_token}}"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"nome\": \"Bola p\",\r\n  \"preco\": 55,\r\n  \"descricao\": \"material esportivo\",\r\n  \"quantidade\": 2\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "https://serverest.dev/produtos",
+                      "protocol": "https",
+                      "host": [
+                        "serverest",
+                        "dev"
+                      ],
+                      "path": [
+                        "produtos"
+                      ]
+                    },
+                    "description": "Generated from cURL: curl -X 'POST' \\\r\n  'https://serverest.dev/produtos' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImZ1bGFub0BxYS5jb20iLCJwYXNzd29yZCI6InRlc3RlIiwiaWF0IjoxNzc0ODc3MDc4LCJleHAiOjE3NzQ4Nzc2Nzh9.mOcaRG-4cq1cANSHYcmcV8RcbUBxfn1jnTALJ1j4D5s' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"nome\": \"Logitech MX Vertical\",\r\n  \"preco\": 470,\r\n  \"descricao\": \"Mouse\",\r\n  \"quantidade\": 381\r\n}'"
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Criar Produtos 2",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "exec": [
+                          "var jsonResponse = JSON.parse(responseBody)\r",
+                          "postman.setEnvironmentVariable(\"id_produto_2\",jsonResponse._id)"
+                        ],
+                        "type": "text/javascript",
+                        "packages": {},
+                        "requests": {}
+                      }
+                    }
+                  ],
+                  "request": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Authorization",
+                        "value": "{{auth_token}}"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"nome\": \"Uniforme-P\",\r\n  \"preco\": 150,\r\n  \"descricao\": \"material esportivo\",\r\n  \"quantidade\": 1\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "https://serverest.dev/produtos",
+                      "protocol": "https",
+                      "host": [
+                        "serverest",
+                        "dev"
+                      ],
+                      "path": [
+                        "produtos"
+                      ]
+                    },
+                    "description": "Generated from cURL: curl -X 'POST' \\\r\n  'https://serverest.dev/produtos' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImZ1bGFub0BxYS5jb20iLCJwYXNzd29yZCI6InRlc3RlIiwiaWF0IjoxNzc0ODc3MDc4LCJleHAiOjE3NzQ4Nzc2Nzh9.mOcaRG-4cq1cANSHYcmcV8RcbUBxfn1jnTALJ1j4D5s' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"nome\": \"Logitech MX Vertical\",\r\n  \"preco\": 470,\r\n  \"descricao\": \"Mouse\",\r\n  \"quantidade\": 381\r\n}'"
+                  },
+                  "response": []
+                }
+              ]
+            },
+            {
+              "name": "3-Realização de Compra",
+              "item": [
+                {
+                  "name": "1-Cadastrar Produtos no Carrinho",
+                  "event": [
+                    {
+                      "listen": "test",
+                      "script": {
+                        "exec": [
+                          "var jsonResponse = JSON.parse(responseBody)\r",
+                          "postman.setEnvironmentVariable(\"id_carrinho\",jsonResponse._id)"
+                        ],
+                        "type": "text/javascript",
+                        "packages": {},
+                        "requests": {}
+                      }
+                    }
+                  ],
+                  "request": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Authorization",
+                        "value": "{{auth_token}}"
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n  \"produtos\": [\r\n    {\r\n      \"idProduto\": \"{{id_produto_1}}\",\r\n      \"quantidade\": 1\r\n    },\r\n    {\r\n      \"idProduto\": \"{{id_produto_2}}\",\r\n      \"quantidade\": 1\r\n    }\r\n  ]\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "https://serverest.dev/carrinhos",
+                      "protocol": "https",
+                      "host": [
+                        "serverest",
+                        "dev"
+                      ],
+                      "path": [
+                        "carrinhos"
+                      ]
+                    },
+                    "description": "Generated from cURL: curl -X 'POST' \\\r\n  'https://serverest.dev/carrinhos' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImZ1bGFub0BxYS5jb20iLCJwYXNzd29yZCI6InRlc3RlIiwiaWF0IjoxNzc0ODc3MDc4LCJleHAiOjE3NzQ4Nzc2Nzh9.mOcaRG-4cq1cANSHYcmcV8RcbUBxfn1jnTALJ1j4D5s' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"produtos\": [\r\n    {\r\n      \"idProduto\": \"BeeJh5lz3k6kSIzA\",\r\n      \"quantidade\": 1\r\n    },\r\n    {\r\n      \"idProduto\": \"YaeJ455lz3k6kSIzA\",\r\n      \"quantidade\": 3\r\n    }\r\n  ]\r\n}'"
+                  },
+                  "response": []
+                },
+                {
+                  "name": "2-Buscar Carrinho",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "https://serverest.dev/carrinhos/{{id_carrinho}}",
+                      "protocol": "https",
+                      "host": [
+                        "serverest",
+                        "dev"
+                      ],
+                      "path": [
+                        "carrinhos",
+                        "{{id_carrinho}}"
+                      ]
+                    },
+                    "description": "Generated from cURL: curl -X 'GET' \\\r\n  'https://serverest.dev/carrinhos/qbMqntef4iTOwWfg' \\\r\n  -H 'accept: application/json'"
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Excluir Carrinho ao Realizar Compra",
+                  "request": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Authorization",
+                        "value": "{{auth_token}}"
+                      }
+                    ],
+                    "url": {
+                      "raw": "https://serverest.dev/carrinhos/concluir-compra",
+                      "protocol": "https",
+                      "host": [
+                        "serverest",
+                        "dev"
+                      ],
+                      "path": [
+                        "carrinhos",
+                        "concluir-compra"
+                      ]
+                    },
+                    "description": "Generated from cURL: curl -X 'DELETE' \\\r\n  'https://serverest.dev/carrinhos/concluir-compra' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImZ1bGFub0BxYS5jb20iLCJwYXNzd29yZCI6InRlc3RlIiwiaWF0IjoxNzc0ODc3MDc4LCJleHAiOjE3NzQ4Nzc2Nzh9.mOcaRG-4cq1cANSHYcmcV8RcbUBxfn1jnTALJ1j4D5s'"
+                  },
+                  "response": []
+                }
+              ]
+            },
+            {
+              "name": "4-Validações e reset de massa",
+              "item": [
+                {
+                  "name": "Buscar Produto 1",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "https://serverest.dev/produtos/{{id_produto_1}}",
+                      "protocol": "https",
+                      "host": [
+                        "serverest",
+                        "dev"
+                      ],
+                      "path": [
+                        "produtos",
+                        "{{id_produto_1}}"
+                      ]
+                    },
+                    "description": "Generated from cURL: curl -X 'GET' \\\r\n  'https://serverest.dev/produtos/BeeJh5lz3k6kSIzA' \\\r\n  -H 'accept: application/json'"
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Buscar Produto 2",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "https://serverest.dev/produtos/{{id_produto_2}}",
+                      "protocol": "https",
+                      "host": [
+                        "serverest",
+                        "dev"
+                      ],
+                      "path": [
+                        "produtos",
+                        "{{id_produto_2}}"
+                      ]
+                    },
+                    "description": "Generated from cURL: curl -X 'GET' \\\r\n  'https://serverest.dev/produtos/BeeJh5lz3k6kSIzA' \\\r\n  -H 'accept: application/json'"
+                  },
+                  "response": []
+                }
+              ]
+            },
+            {
+              "name": "5-Cancelar Compra",
+              "item": [
+                {
+                  "name": "Excluir Carrinho ao Cancelar Compra",
+                  "request": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Authorization",
+                        "value": "{{auth_token}}"
+                      }
+                    ],
+                    "url": {
+                      "raw": "https://serverest.dev/carrinhos/cancelar-compra",
+                      "protocol": "https",
+                      "host": [
+                        "serverest",
+                        "dev"
+                      ],
+                      "path": [
+                        "carrinhos",
+                        "cancelar-compra"
+                      ]
+                    },
+                    "description": "Generated from cURL: curl -X 'DELETE' \\\r\n  'https://serverest.dev/carrinhos/cancelar-compra' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImZ1bGFub0BxYS5jb20iLCJwYXNzd29yZCI6InRlc3RlIiwiaWF0IjoxNzc0ODc3MDc4LCJleHAiOjE3NzQ4Nzc2Nzh9.mOcaRG-4cq1cANSHYcmcV8RcbUBxfn1jnTALJ1j4D5s'"
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Buscar Produto 1",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "https://serverest.dev/produtos/{{id_produto_1}}",
+                      "protocol": "https",
+                      "host": [
+                        "serverest",
+                        "dev"
+                      ],
+                      "path": [
+                        "produtos",
+                        "{{id_produto_1}}"
+                      ]
+                    },
+                    "description": "Generated from cURL: curl -X 'GET' \\\r\n  'https://serverest.dev/produtos/BeeJh5lz3k6kSIzA' \\\r\n  -H 'accept: application/json'"
+                  },
+                  "response": []
+                },
+                {
+                  "name": "Buscar Produto 2",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "accept",
+                        "value": "application/json"
+                      }
+                    ],
+                    "url": {
+                      "raw": "https://serverest.dev/produtos/{{id_produto_2}}",
+                      "protocol": "https",
+                      "host": [
+                        "serverest",
+                        "dev"
+                      ],
+                      "path": [
+                        "produtos",
+                        "{{id_produto_2}}"
+                      ]
+                    },
+                    "description": "Generated from cURL: curl -X 'GET' \\\r\n  'https://serverest.dev/produtos/BeeJh5lz3k6kSIzA' \\\r\n  -H 'accept: application/json'"
+                  },
+                  "response": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "6-Resetar masa de dados",
+          "item": [
+            {
+              "name": "Deletar Produto 1",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth_token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "https://serverest.dev/produtos/{{id_produto_1}}",
+                  "protocol": "https",
+                  "host": [
+                    "serverest",
+                    "dev"
+                  ],
+                  "path": [
+                    "produtos",
+                    "{{id_produto_1}}"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'DELETE' \\\r\n  'https://serverest.dev/produtos/K6leHdftCeOJj8BJ' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImZ1bGFub0BxYS5jb20iLCJwYXNzd29yZCI6InRlc3RlIiwiaWF0IjoxNzc0ODc3MDc4LCJleHAiOjE3NzQ4Nzc2Nzh9.mOcaRG-4cq1cANSHYcmcV8RcbUBxfn1jnTALJ1j4D5s'"
+              },
+              "response": []
+            },
+            {
+              "name": "Deletar Produto 2",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth_token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "https://serverest.dev/produtos/{{id_produto_2}}",
+                  "protocol": "https",
+                  "host": [
+                    "serverest",
+                    "dev"
+                  ],
+                  "path": [
+                    "produtos",
+                    "{{id_produto_2}}"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'DELETE' \\\r\n  'https://serverest.dev/produtos/K6leHdftCeOJj8BJ' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImZ1bGFub0BxYS5jb20iLCJwYXNzd29yZCI6InRlc3RlIiwiaWF0IjoxNzc0ODc3MDc4LCJleHAiOjE3NzQ4Nzc2Nzh9.mOcaRG-4cq1cANSHYcmcV8RcbUBxfn1jnTALJ1j4D5s'"
+              },
+              "response": []
+            },
+            {
+              "name": "Deletar Usuario",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "https://serverest.dev/usuarios/{{user_id_login}}",
+                  "protocol": "https",
+                  "host": [
+                    "serverest",
+                    "dev"
+                  ],
+                  "path": [
+                    "usuarios",
+                    "{{user_id_login}}"
+                  ]
+                },
+                "description": "Generated from cURL: curl -X 'DELETE' \\\r\n  'https://serverest.dev/usuarios/0uxuPY0cbmQhpEz1' \\\r\n  -H 'accept: application/json'"
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
