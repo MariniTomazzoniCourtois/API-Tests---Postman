@@ -1,6 +1,6 @@
 # 🧪 API Test - ServeRest
 
-Projeto em andanmento de automação de testes de API utilizando **Postman** e **Newman**, com foco em validação de endpoints REST, fluxo completo de usuário e boas práticas de QA.
+Projeto em andamento de automação de testes de API utilizando **Postman** e **Newman**, com foco em validação de endpoints REST, fluxo completo de usuário e boas práticas de QA.
 
 ---
 
